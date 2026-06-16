@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEMA 03 - Strings em Java | Guia Completo com NetBeans</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            margin-top: 12px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+            background: rgba(255,255,255,0.1);
+            padding: 12px;
+            border-radius: 50px;
+        }
+
+        .tab-link {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 10px 22px;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .tab-link:hover {
+            background: rgba(255,255,255,0.4);
+        }
+
+        .tab-link.active {
+            background: #667eea;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+            padding-left: 18px;
+            font-size: 1.5rem;
+        }
+
+        .card h3 {
+            color: #764ba2;
+            margin: 20px 0 12px 0;
+            font-size: 1.2rem;
+        }
+
+        .step {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 26px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        .code-block {
+            position: relative;
+            background: #1e1e2e;
+            color: #c9d1d9;
+            border-radius: 12px;
+            padding: 18px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+        }
+
+        .code-block pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .copy-btn:hover {
+            background: #764ba2;
+        }
+
+        .copy-btn.copied {
+            background: #28a745;
+        }
+
+        .methods-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 13px;
+        }
+
+        .methods-table th,
+        .methods-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .methods-table th {
+            background: #667eea;
+            color: white;
+        }
+
+        .methods-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .highlight {
+            background: #d1ecf1;
+            padding: 12px;
+            border-radius: 10px;
+            border-left: 4px solid #17a2b8;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        .tip {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+        }
+
+        .success {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+
+        .warning {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+        }
+
+        .tree {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .btn-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: white;
+            font-size: 12px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .card { padding: 20px; }
+            .header h1 { font-size: 1.5rem; }
+            .tab-link { padding: 6px 14px; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📝 TEMA 03 - Strings em Java</h1>
+        <p>Manipulação de textos | Métodos essenciais | Projeto prático no NetBeans</p>
+        <div class="badge">🎯 Java with Ant | Classes separadas | Códigos curtos</div>
+    </div>
+
+    <div class="nav-tabs">
+        <button class="tab-link active" data-tab="config">📋 CONFIGURAÇÃO</button>
+        <button class="tab-link" data-tab="metodos">📚 MÉTODOS</button>
+        <button class="tab-link" data-tab="ex1">📏 EXEMPLO 1</button>
+        <button class="tab-link" data-tab="ex2">🎯 EXEMPLO 2</button>
+        <button class="tab-link" data-tab="ex3">✂️ EXEMPLO 3</button>
+        <button class="tab-link" data-tab="ex4">⚖️ EXEMPLO 4</button>
+        <button class="tab-link" data-tab="ex5">🔄 EXEMPLO 5</button>
+        <button class="tab-link" data-tab="desafio">🏆 DESAFIO</button>
+    </div>
+
+    <!-- ABA 1: CONFIGURAÇÃO DO PROJETO -->
+    <div id="config" class="tab-content active">
+        <div class="card">
+            <h2>🚀 Criando o Projeto no NetBeans</h2>
+            
+            <div class="step">
+                <span class="step-number">1</span> <strong>File → New Project</strong>
+            </div>
+            <div class="step">
+                <span class="step-number">2</span> Escolha: <strong>Java with Ant</strong> → <strong>Java Application</strong>
+            </div>
+            <div class="step">
+                <span class="step-number">3</span> <strong>Project Name:</strong> <code>Tema03Strings</code>
+            </div>
+            <div class="step">
+                <span class="step-number">4</span> Marque: <strong>✓ Create Main Class</strong>
+            </div>
+            <div class="step">
+                <span class="step-number">5</span> <strong>Main Class:</strong> <code>temastrings.Main</code>
+            </div>
+            <div class="step">
+                <span class="step-number">6</span> Clique em <strong>Finish</strong>
+            </div>
+
+            <div class="tree">
+                📁 Tema03Strings<br>
+                &nbsp;&nbsp;└── 📁 Source Packages<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── 📁 temastrings<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;📄 Main.java
+            </div>
+
+            <div class="highlight tip">
+                💡 <strong>DICA:</strong> A Main.java pode ficar vazia. Vamos criar classes SEPARADAS para cada exemplo!
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📁 Como criar cada exemplo (classe separada)</h2>
+            <div class="step">
+                <span class="step-number">1</span> Botão direito na pasta <strong>temastrings</strong>
+            </div>
+            <div class="step">
+                <span class="step-number">2</span> <strong>New → Java Class</strong>
+            </div>
+            <div class="step">
+                <span class="step-number">3</span> Digite o nome da classe (ex: <code>ExemploLength</code>)
+            </div>
+            <div class="step">
+                <span class="step-number">4</span> Cole o código do exemplo
+            </div>
+            <div class="step">
+                <span class="step-number">5</span> Execute: botão direito → <strong>Run File</strong> (ou Shift + F6)
+            </div>
+        </div>
+    </div>
+
+    <!-- ABA 2: TABELA DE MÉTODOS -->
+    <div id="metodos" class="tab-content">
+        <div class="card">
+            <h2>📖 Métodos da Classe String</h2>
+            <table class="methods-table">
+                <thead>
+                    <tr><th>Método</th><th>O que faz</th><th>Exemplo</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>length()</code></td><td>Número de caracteres</td><td><code>"Java".length() → 4</code></td></tr>
+                    <tr><td><code>charAt(i)</code></td><td>Caractere na posição i</td><td><code>"Java".charAt(0) → 'J'</code></td></tr>
+                    <tr><td><code>substring(i)</code></td><td>Do índice i até o fim</td><td><code>"Java".substring(1) → "ava"</code></td></tr>
+                    <tr><td><code>substring(i,j)</code></td><td>Do índice i até j-1</td><td><code>"Java".substring(1,3) → "av"</code></td></tr>
+                    <tr><td><code>indexOf(s)</code></td><td>Posição da 1ª ocorrência</td><td><code>"Java".indexOf("av") → 1</code></td></tr>
+                    <tr><td><code>equals(s)</code></td><td>Compara conteúdo</td><td><code>"Java".equals("JAVA") → false</code></td></tr>
+                    <tr><td><code>equalsIgnoreCase(s)</code></td><td>Compara ignorando maiúsculas</td><td><code>"Java".equalsIgnoreCase("JAVA") → true</code></td></tr>
+                    <tr><td><code>toUpperCase()</code></td><td>Converte para MAIÚSCULO</td><td><code>"Java".toUpperCase() → "JAVA"</code></td></tr>
+                    <tr><td><code>toLowerCase()</code></td><td>Converte para minúsculo</td><td><code>"Java".toLowerCase() → "java"</code></td></tr>
+                    <tr><td><code>trim()</code></td><td>Remove espaços das pontas</td><td><code>"  Java  ".trim() → "Java"</code></td></tr>
+                    <tr><td><code>replace(a,n)</code></td><td>Substitui caracteres</td><td><code>"Java".replace('a','o') → "Jovo"</code></td></tr>
+                </tbody>
+            </table>
+            <div class="highlight warning">
+                ⚠️ <strong>IMPORTANTE:</strong> Strings são IMUTÁVEIS! Nenhum método altera a original. Use <code>texto = texto.metodo();</code>
+            </div>
+        </div>
+    </div>
+
+    <!-- EXEMPLO 1: length() -->
+    <div id="ex1" class="tab-content">
+        <div class="card">
+            <h2>📏 Exemplo 1: Método length()</h2>
+            <p><code>length()</code> retorna o número de caracteres de uma String.</p>
+            
+            <h3>📝 Classe: <code>ExemploLength.java</code></h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this, 'code1')">📋 Copiar</button>
+                <pre id="code1"><code>package temastrings;
+
+public class ExemploLength {
+    public static void main(String[] args) {
+        String texto = "CursodeJAVA";
+        int tamanho = texto.length();
+        
+        System.out.println("Texto: " + texto);
+        System.out.println("Número de caracteres: " + tamanho);
+        
+        // Uso prático
+        String senha = "12345";
+        if (senha.length() >= 8) {
+            System.out.println("Senha válida!");
+        } else {
+            System.out.println("Senha precisa ter 8+ caracteres");
+        }
+    }
+}</code></pre>
+            </div>
+            <div class="highlight success">
+                ▶️ <strong>Executar:</strong> Botão direito no arquivo → Run File
+            </div>
+        </div>
+    </div>
+
+    <!-- EXEMPLO 2: charAt() -->
+    <div id="ex2" class="tab-content">
+        <div class="card">
+            <h2>🎯 Exemplo 2: Método charAt()</h2>
+            <p><code>charAt(posicao)</code> retorna o caractere na posição indicada. <strong>Começa em ZERO!</strong></p>
+            
+            <h3>📝 Classe: <code>ExemploCharAt.java</code></h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this, 'code2')">📋 Copiar</button>
+                <pre id="code2"><code>package temastrings;
+
+public class ExemploCharAt {
+    public static void main(String[] args) {
+        String palavra = "CursodeJAVA";
+        
+        System.out.println("Palavra: " + palavra);
+        System.out.println("Primeira letra (pos 0): " + palavra.charAt(0));
+        System.out.println("Quarta letra (pos 3): " + palavra.charAt(3));
+        System.out.println("Oitava letra (pos 7): " + palavra.charAt(7));
+        
+        // Percorrendo todas as letras
+        System.out.print("Letras: ");
+        for (int i = 0; i < palavra.length(); i++) {
+            System.out.print(palavra.charAt(i) + " ");
+        }
+    }
+}</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- EXEMPLO 3: substring() e indexOf() -->
+    <div id="ex3" class="tab-content">
+        <div class="card">
+            <h2>✂️ Exemplo 3: substring() e indexOf()</h2>
+            <p><code>substring()</code> extrai parte do texto. <code>indexOf()</code> encontra posições.</p>
+            
+            <h3>📝 Classe: <code>ExemploSubstring.java</code></h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this, 'code3')">📋 Copiar</button>
+                <pre id="code3"><code>package temastrings;
+
+public class ExemploSubstring {
+    public static void main(String[] args) {
+        String texto = "CursodeJAVA";
+        
+        System.out.println("Texto: " + texto);
+        System.out.println("Do índice 3 ao fim: " + texto.substring(3));
+        System.out.println("Do índice 2 ao 5: " + texto.substring(2, 5));
+        
+        // Exemplo prático: extrair domínio do email
+        String email = "usuario@email.com";
+        int posArroba = email.indexOf("@");
+        String dominio = email.substring(posArroba + 1);
+        System.out.println("\nEmail: " + email);
+        System.out.println("Domínio: " + dominio);
+    }
+}</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- EXEMPLO 4: equals() -->
+    <div id="ex4" class="tab-content">
+        <div class="card">
+            <h2>⚖️ Exemplo 4: equals()</h2>
+            <p><strong>NUNCA use == para comparar texto!</strong> Use <code>equals()</code>.</p>
+            
+            <h3>📝 Classe: <code>ExemploComparacao.java</code></h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this, 'code4')">📋 Copiar</button>
+                <pre id="code4"><code>package temastrings;
+
+public class ExemploComparacao {
+    public static void main(String[] args) {
+        String correta = "admin123";
+        String digitada = "ADMIN123";
+        
+        // equals() - diferencia maiúscula/minúscula
+        if (correta.equals(digitada)) {
+            System.out.println("Login OK!");
+        } else {
+            System.out.println("Senha incorreta!");
+        }
+        
+        // equalsIgnoreCase() - ignora maiúscula/minúscula
+        if (correta.equalsIgnoreCase(digitada)) {
+            System.out.println("Login OK (ignorando maiúsculas)!");
+        }
+        
+        // ⚠️ Por que NÃO usar ==
+        String a = "Java";
+        String b = new String("Java");
+        System.out.println("\nUsando ==: " + (a == b) + " (ERRADO!)");
+        System.out.println("Usando equals(): " + a.equals(b) + " (CORRETO)");
+    }
+}</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- EXEMPLO 5: toUpperCase, toLowerCase, trim, replace -->
+    <div id="ex5" class="tab-content">
+        <div class="card">
+            <h2>🔄 Exemplo 5: Transformações</h2>
+            <p><code>toUpperCase()</code>, <code>toLowerCase()</code>, <code>trim()</code>, <code>replace()</code></p>
+            
+            <h3>📝 Classe: <code>ExemploTransformacao.java</code></h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this, 'code5')">📋 Copiar</button>
+                <pre id="code5"><code>package temastrings;
+
+public class ExemploTransformacao {
+    public static void main(String[] args) {
+        String texto = "   Java é Incrível   ";
+        
+        System.out.println("Original: '" + texto + "'");
+        System.out.println("trim(): '" + texto.trim() + "'");
+        System.out.println("toUpperCase(): " + texto.toUpperCase());
+        System.out.println("toLowerCase(): " + texto.toLowerCase());
+        
+        // replace() - limpar telefone
+        String telefone = "(11) 99999-8888";
+        String numeros = telefone.replace("(", "")
+                                 .replace(")", "")
+                                 .replace("-", "")
+                                 .replace(" ", "");
+        System.out.println("\nTelefone: " + telefone);
+        System.out.println("Apenas números: " + numeros);
+    }
+}</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- DESAFIO -->
+    <div id="desafio" class="tab-content">
+        <div class="card">
+            <h2>🏆 DESAFIO: Validador de Email</h2>
+            <p>Crie uma classe chamada <code>DesafioEmail.java</code> que faça:</p>
+            
+            <div class="step">
+                <span class="step-number">📌</span> Peça para o usuário digitar um email
+            </div>
+            <div class="step">
+                <span class="step-number">📌</span> Use <code>contains()</code> para verificar se tem @
+            </div>
+            <div class="step">
+                <span class="step-number">📌</span> Use <code>indexOf()</code> e <code>substring()</code> para extrair o domínio
+            </div>
+            <div class="step">
+                <span class="step-number">📌</span> Exiba se o email é válido ou não
+            </div>
+
+            <div class="highlight tip">
+                💡 <strong>DICA:</strong> Um email válido precisa conter @ e um domínio (algo depois do @)
+            </div>
+
+            <h3>📌 Solução (tente fazer sozinho primeiro!)</h3>
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this, 'code-desafio')">📋 Copiar solução</button>
+                <pre id="code-desafio"><code>package temastrings;
+
+import java.util.Scanner;
+
+public class DesafioEmail {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        
+        System.out.print("Digite seu email: ");
+        String email = scanner.nextLine();
+        
+        // Validar se tem @
+        if (email.contains("@")) {
+            // Extrair domínio
+            int posicao = email.indexOf("@");
+            String dominio = email.substring(posicao + 1);
+            
+            System.out.println("✅ Email válido!");
+            System.out.println("Domínio: " + dominio);
+        } else {
+            System.out.println("❌ Email inválido! Falta o @");
+        }
+        
+        scanner.close();
+    }
+}</code></pre>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🏆 DESAFIO 2: Máscara de Telefone</h2>
+            <p>Crie uma classe chamada <code>DesafioTelefone.java</code> que:</p>
+            
+            <div class="step">
+                <span class="step-number">📌</span> Peça um telefone no formato (11) 99999-8888
+            </div>
+            <div class="step">
+                <span class="step-number">📌</span> Use <code>replace()</code> para remover ( ) - e espaço
+            </div>
+            <div class="step">
+                <span class="step-number">📌</span> Exiba apenas os números
+            </div>
+
+            <div class="code-block">
+                <button class="copy-btn" onclick="copyCode(this, 'code-desafio2')">📋 Copiar solução</button>
+                <pre id="code-desafio2"><code>package temastrings;
+
+import java.util.Scanner;
+
+public class DesafioTelefone {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        
+        System.out.print("Digite o telefone: ");
+        String telefone = scanner.nextLine();
+        
+        String apenasNumeros = telefone.replace("(", "")
+                                       .replace(")", "")
+                                       .replace("-", "")
+                                       .replace(" ", "");
+        
+        System.out.println("Telefone original: " + telefone);
+        System.out.println("Apenas números: " + apenasNumeros);
+        
+        scanner.close();
+    }
+}</code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resumo final -->
+    <div class="card">
+        <h2>✅ Estrutura final do seu projeto</h2>
+        <div class="tree">
+            📁 Tema03Strings<br>
+            &nbsp;&nbsp;└── 📁 Source Packages<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── 📁 temastrings<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;📄 Main.java (vazio)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;📄 ExemploLength.java<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;📄 ExemploCharAt.java<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;📄 ExemploSubstring.java<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;📄 ExemploComparacao.java<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;📄 ExemploTransformacao.java<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;📄 DesafioEmail.java<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;📄 DesafioTelefone.java
+        </div>
+        <div class="highlight success">
+            🎯 <strong>PARABÉNS!</strong> Você aprendeu os principais métodos de String em Java!<br>
+            Para executar qualquer exemplo: abra o arquivo → botão direito → <strong>Run File</strong>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>📚 TEMA 03 - Strings em Java | NetBeans 18 | Java with Ant</p>
+        <p>🎓 Códigos curtos, classes separadas, pratique cada exemplo!</p>
+    </div>
+</div>
+
+<button class="btn-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Topo</button>
+
+<script>
+    const tabLinks = document.querySelectorAll('.tab-link');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            const tabId = link.getAttribute('data-tab');
+            tabLinks.forEach(l => l.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+            link.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        });
+    });
+
+    function copyCode(btn, elementId) {
+        const codeElement = document.getElementById(elementId);
+        const textToCopy = codeElement.innerText;
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '✅ Copiado!';
+            btn.classList.add('copied');
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.classList.remove('copied');
+            }, 2000);
+        }).catch(() => {
+            btn.innerHTML = '❌ Erro';
+            setTimeout(() => btn.innerHTML = '📋 Copiar', 2000);
+        });
+    }
+</script>
+</body>
+</html>

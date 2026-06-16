@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade Rápida - Strings em Java</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            border-left: 5px solid #667eea;
+            padding-left: 15px;
+            font-size: 1.3rem;
+        }
+
+        .card h3 {
+            color: #764ba2;
+            margin: 18px 0 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .step {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 26px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        .code-block {
+            position: relative;
+            background: #1e1e2e;
+            color: #c9d1d9;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 12px 0;
+            overflow-x: auto;
+            font-family: 'Consolas', monospace;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .code-block pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 10px;
+        }
+
+        .copy-btn:hover {
+            background: #764ba2;
+        }
+
+        .copy-btn.copied {
+            background: #28a745;
+        }
+
+        .highlight {
+            padding: 12px;
+            border-radius: 10px;
+            border-left: 4px solid #17a2b8;
+            margin: 12px 0;
+            font-size: 14px;
+        }
+
+        .info {
+            background: #d1ecf1;
+            border-left-color: #17a2b8;
+        }
+
+        .warning {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+        }
+
+        .success {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+
+        .tip {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+        }
+
+        .question {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px 18px;
+            margin-bottom: 15px;
+            border-left: 4px solid #764ba2;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #764ba2;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        .question-text {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .question-text code {
+            background: #e9ecef;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 13px;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Consolas', monospace;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            margin-top: 8px;
+            background: #fafafa;
+        }
+
+        .answer-input:focus {
+            border-color: #667eea;
+            outline: none;
+            background: white;
+        }
+
+        .answer-input.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+
+        .answer-input.wrong {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-success {
+            background: #28a745;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .result-box {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            border: 3px solid #667eea;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .feedback-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        .feedback-item.correct {
+            color: #28a745;
+        }
+
+        .feedback-item.wrong {
+            color: #dc3545;
+        }
+
+        .github-box {
+            background: #24292e;
+            color: white;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            font-family: monospace;
+        }
+
+        .github-box code {
+            color: #f1c40f;
+        }
+
+        .btn-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: rgba(255,255,255,0.7);
+            font-size: 12px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .card { padding: 18px; }
+            .header h1 { font-size: 1.4rem; }
+            .question { padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🧪 Atividade Rápida - Strings em Java</h1>
+        <p>Teste seus conhecimentos sobre manipulação de Strings</p>
+        <div class="badge-group">
+            <span class="badge">📝 10 testes rápidos</span>
+            <span class="badge">⏱️ ~15 minutos</span>
+            <span class="badge">🎯 Métodos: length, charAt, substring, indexOf, equals, toUpperCase, toLowerCase, trim, replace, contains</span>
+        </div>
+    </div>
+
+    <!-- PASSO 1: CRIAR A CLASSE -->
+    <div class="card">
+        <h2>📋 Passo 1: Criar a classe no NetBeans</h2>
+        <div class="step">
+            <span class="step-number">1</span> No projeto <strong>Tema03Strings</strong>, clique com botão direito na pasta <strong>temastrings</strong>
+        </div>
+        <div class="step">
+            <span class="step-number">2</span> <strong>New → Java Class</strong>
+        </div>
+        <div class="step">
+            <span class="step-number">3</span> Nome: <strong>TestesRapidos</strong> → <strong>Finish</strong>
+        </div>
+        <div class="step">
+            <span class="step-number">4</span> Copie o código abaixo para a classe:
+        </div>
+
+        <div class="code-block">
+            <button class="copy-btn" onclick="copyCode(this, 'code-base')">📋 Copiar</button>
+            <pre id="code-base"><code>package temastrings;
+
+public class TestesRapidos {
+    public static void main(String[] args) {
+        // ================================================
+        // TESTES RÁPIDOS - STRINGS EM JAVA
+        // Complete os testes abaixo substituindo os "???"
+        // ================================================
+        
+        System.out.println("=== TESTES RÁPIDOS - STRINGS ===\n");
+        
+        // TESTE 1: length()
+        String texto1 = "CursodeJAVA";
+        int tamanho = ???;  // Complete com o método correto
+        System.out.println("1. Tamanho de 'CursodeJAVA': " + tamanho);
+        
+        // TESTE 2: charAt()
+        String palavra = "Java";
+        char letra = ???;  // Pegue o caractere na posição 0
+        System.out.println("2. Primeira letra de 'Java': " + letra);
+        
+        // TESTE 3: substring()
+        String texto = "Aprendendo Java";
+        String parte = ???;  // Extraia "Java" (posição 11 até o fim)
+        System.out.println("3. Extraindo 'Java': " + parte);
+        
+        // TESTE 4: indexOf()
+        String frase = "Java é incrível";
+        int posicao = ???;  // Encontre a posição de "incrível"
+        System.out.println("4. Posição de 'incrível': " + posicao);
+        
+        // TESTE 5: toUpperCase()
+        String nome = "joao";
+        String maiusculo = ???;  // Converta para MAIÚSCULO
+        System.out.println("5. 'joao' em maiúsculo: " + maiusculo);
+        
+        // TESTE 6: toLowerCase()
+        String sobrenome = "SILVA";
+        String minusculo = ???;  // Converta para minúsculo
+        System.out.println("6. 'SILVA' em minúsculo: " + minusculo);
+        
+        // TESTE 7: trim()
+        String comEspacos = "  Java  ";
+        String semEspacos = ???;  // Remova os espaços
+        System.out.println("7. '  Java  ' sem espaços: '" + semEspacos + "'");
+        
+        // TESTE 8: equals()
+        String senha1 = "admin123";
+        String senha2 = "admin123";
+        boolean iguais = ???;  // Compare se são iguais
+        System.out.println("8. Senhas são iguais? " + iguais);
+        
+        // TESTE 9: replace()
+        String telefone = "(11) 99999-8888";
+        String numeros = ???;  // Remova ( ) - e espaço (use replace)
+        System.out.println("9. Telefone limpo: " + numeros);
+        
+        // TESTE 10: contains()
+        String email = "usuario@email.com";
+        boolean temArroba = ???;  // Verifique se contém "@"
+        System.out.println("10. Email tem @? " + temArroba);
+    }
+}</code></pre>
+        </div>
+
+        <div class="highlight info">
+            💡 <strong>DICA:</strong> Execute a classe após completar cada teste para ver se está funcionando!<br>
+            Botão direito no arquivo → <strong>Run File</strong> (ou Shift + F6)
+        </div>
+    </div>
+
+    <!-- PASSO 2: TESTES -->
+    <div class="card" id="testes">
+        <h2>✏️ Passo 2: Responda os testes</h2>
+        <p>Após executar o programa no NetBeans, preencha as caixas abaixo com a <strong>resposta exata</strong> que apareceu no console.</p>
+        <p style="font-size: 0.9rem; color: #666; margin-top: 5px;">Exemplo: Se o console exibir <code>11</code>, digite <code>11</code>.</p>
+
+        <!-- Teste 1 -->
+        <div class="question">
+            <div class="question-text">
+                <span class="question-number">1</span>
+                <strong>length()</strong> - Qual o valor impresso?
+            </div>
+            <div style="background: #f0f0f0; padding: 8px 12px; border-radius: 8px; font-family: monospace; font-size: 13px; margin: 5px 0;">
+                System.out.println("1. Tamanho de 'CursodeJAVA': " + tamanho);
+            </div>
+            <input type="text" class="answer-input" id="resp1" placeholder="Digite a resposta exata...">
+        </div>
+
+        <!-- Teste 2 -->
+        <div class="question">
+            <div class="question-text">
+                <span class="question-number">2</span>
+                <strong>charAt()</strong> - Qual o valor impresso?
+            </div>
+            <div style="background: #f0f0f0; padding: 8px 12px; border-radius: 8px; font-family: monospace; font-size: 13px; margin: 5px 0;">
+                System.out.println("2. Primeira letra de 'Java': " + letra);
+            </div>
+            <input type="text" class="answer-input" id="resp2" placeholder="Digite a resposta exata...">
+        </div>
+
+        <!-- Teste 3 -->
+        <div class="question">
+            <div class="question-text">
+                <span class="question-number">3</span>
+                <strong>substring()</strong> - Qual o valor impresso?
+            </div>
+            <div style="background: #f0f0f0; padding: 8px 12px; border-radius: 8px; font-family: monospace; font-size: 13px; margin: 5px 0;">
+                System.out.println("3. Extraindo 'Java': " + parte);
+            </div>
+            <input type="text" class="answer-input" id="resp3" placeholder="Digite a resposta exata...">
+        </div>
+
+        <!-- Teste 4 -->
+        <div class="question">
+            <div class="question-text">
+                <span class="question-number">4</span>
+                <strong>indexOf()</strong> - Qual o valor impresso?
+            </div>
+            <div style="background: #f0f0f0; padding: 8px 12px; border-radius: 8px; font-family: monospace; font-size: 13px; margin: 5px 0;">
+                System.out.println("4. Posição de 'incrível': " + posicao);
+            </div>
+            <input type="text" class="answer-input" id="resp4" placeholder="Digite a resposta exata...">
+        </div>
+
+        <!-- Teste 5 -->
+        <div class="question">
+            <div class="question-text">
+                <span class="question-number">5</span>
+                <strong>toUpperCase()</strong> - Qual o valor impresso?
+            </div>
+            <div style="background: #f0f0f0; padding: 8px 12px; border-radius: 8px; font-family: monospace; font-size: 13px; margin: 5px 0;">
+                System.out.println("5. 'joao' em maiúsculo: " + maiusculo);
+            </div>
+            <input type="text" class="answer-input" id="resp5" placeholder="Digite a resposta exata...">
+        </div>
+
+        <!-- Teste 6 -->
+        <div class="question">
+            <div class="question-text">
+                <span class="question-number">6</span>
+                <strong>toLowerCase()</strong> - Qual o valor impresso?
+            </div>
+            <div style="background: #f0f0f0; padding: 8px 12px; border-radius: 8px; font-family: monospace; font-size: 13px; margin: 5px 0;">
+                System.out.println("6. 'SILVA' em minúsculo: " + minusculo);
+            </div>
+            <input type="text" class="answer-input" id="resp6" placeholder="Digite a resposta exata...">
+        </div>
+
+        <!-- Teste 7 -->
+        <div class="question">
+            <div class="question-text">
+                <span class="question-number">7</span>
+                <strong>trim()</strong> - Qual o valor impresso?
+            </div>
+            <div style="background: #f0f0f0; padding: 8px 12px; border-radius: 8px; font-family: monospace; font-size: 13px; margin: 5px 0;">
+                System.out.println("7. '  Java  ' sem espaços: '" + semEspacos + "'");
+            </div>
+            <input type="text" class="answer-input" id="resp7" placeholder="Digite a resposta exata...">
+        </div>
+
+        <!-- Teste 8 -->
+        <div class="question">
+            <div class="question-text">
+                <span class="question-number">8</span>
+                <strong>equals()</strong> - Qual o valor impresso?
+            </div>
+            <div style="background: #f0f0f0; padding: 8px 12px; border-radius: 8px; font-family: monospace; font-size: 13px; margin: 5px 0;">
+                System.out.println("8. Senhas são iguais? " + iguais);
+            </div>
+            <input type="text" class="answer-input" id="resp8" placeholder="Digite a resposta exata...">
+        </div>
+
+        <!-- Teste 9 -->
+        <div class="question">
+            <div class="question-text">
+                <span class="question-number">9</span>
+                <strong>replace()</strong> - Qual o valor impresso?
+            </div>
+            <div style="background: #f0f0f0; padding: 8px 12px; border-radius: 8px; font-family: monospace; font-size: 13px; margin: 5px 0;">
+                System.out.println("9. Telefone limpo: " + numeros);
+            </div>
+            <input type="text" class="answer-input" id="resp9" placeholder="Digite a resposta exata...">
+        </div>
+
+        <!-- Teste 10 -->
+        <div class="question">
+            <div class="question-text">
+                <span class="question-number">10</span>
+                <strong>contains()</strong> - Qual o valor impresso?
+            </div>
+            <div style="background: #f0f0f0; padding: 8px 12px; border-radius: 8px; font-family: monospace; font-size: 13px; margin: 5px 0;">
+                System.out.println("10. Email tem @? " + temArroba);
+            </div>
+            <input type="text" class="answer-input" id="resp10" placeholder="Digite a resposta exata...">
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="btn" onclick="corrigirTestes()">✅ Finalizar e Corrigir</button>
+            <button class="btn btn-secondary" onclick="limparRespostas()">🔄 Limpar respostas</button>
+        </div>
+    </div>
+
+    <!-- RESULTADO -->
+    <div class="card result-box" id="resultado">
+        <h2>📊 Resultado da Atividade</h2>
+        <div class="score" id="pontuacao">0/10</div>
+        <p style="margin: 10px 0;">Respostas corretas:</p>
+        <div id="feedback"></div>
+        <div style="margin-top: 20px;">
+            <button class="btn btn-success" onclick="window.print()">🖨️ Salvar como PDF (Print)</button>
+        </div>
+        <div class="highlight info" style="margin-top: 15px;">
+            📸 <strong>IMPORTANTE:</strong> Salve esta página como PDF (Ctrl+P → Salvar como PDF) e anexe ao envio.
+        </div>
+    </div>
+
+    <!-- GITHUB -->
+    <div class="card">
+        <h2>📤 Passo 3: Salvar no repositório java3</h2>
+        <p>Após finalizar a atividade, salve os arquivos no repositório <strong>java3</strong>:</p>
+
+        <div class="step">
+            <span class="step-number">📁</span> Certifique-se de que a classe <strong>TestesRapidos.java</strong> está completa
+        </div>
+        <div class="step">
+            <span class="step-number">📁</span> Salve o projeto <strong>Tema03Strings</strong> na pasta do repositório <strong>java3</strong>
+        </div>
+        <div class="step">
+            <span class="step-number">📁</span> Estrutura esperada:
+        </div>
+
+        <div class="github-box">
+            <div>📁 <strong>java3/</strong></div>
+            <div>&nbsp;&nbsp;└── 📁 Tema03Strings/</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── 📁 src/</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── 📁 temastrings/</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;📄 <code>TestesRapidos.java</code> ← <strong>Entregue este arquivo!</strong></div>
+        </div>
+
+        <div class="step">
+            <span class="step-number">📁</span> <strong>Não esqueça:</strong> Anexe o PDF com o resultado da atividade (print da tela de correção)
+        </div>
+
+        <div class="highlight warning">
+            ⚠️ <strong>ATENÇÃO:</strong> O repositório deve se chamar <strong>java3</strong> (tudo minúsculo, sem espaços).
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p>📚 TEMA 03 - Strings em Java | Atividade Rápida</p>
+        <p>🎯 Teste seus conhecimentos e pratique cada método!</p>
+    </div>
+</div>
+
+<button class="btn-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Topo</button>
+
+<script>
+    // GABARITO OFICIAL - OCULTO (o aluno só vê após finalizar)
+    const gabarito = {
+        resp1: { resposta: "11", metodo: "length()" },
+        resp2: { resposta: "J", metodo: "charAt()" },
+        resp3: { resposta: "Java", metodo: "substring()" },
+        resp4: { resposta: "7", metodo: "indexOf()" },
+        resp5: { resposta: "JOAO", metodo: "toUpperCase()" },
+        resp6: { resposta: "silva", metodo: "toLowerCase()" },
+        resp7: { resposta: "'Java'", metodo: "trim()" },
+        resp8: { resposta: "true", metodo: "equals()" },
+        resp9: { resposta: "11999998888", metodo: "replace()" },
+        resp10: { resposta: "true", metodo: "contains()" }
+    };
+
+    function normalizarResposta(valor) {
+        return valor.trim().replace(/\s+/g, ' ');
+    }
+
+    function corrigirTestes() {
+        let acertos = 0;
+        let feedbackHTML = '';
+
+        const respostas = {
+            resp1: document.getElementById('resp1'),
+            resp2: document.getElementById('resp2'),
+            resp3: document.getElementById('resp3'),
+            resp4: document.getElementById('resp4'),
+            resp5: document.getElementById('resp5'),
+            resp6: document.getElementById('resp6'),
+            resp7: document.getElementById('resp7'),
+            resp8: document.getElementById('resp8'),
+            resp9: document.getElementById('resp9'),
+            resp10: document.getElementById('resp10')
+        };
+
+        let todasPreenchidas = true;
+
+        for (let [id, input] of Object.entries(respostas)) {
+            if (input.value.trim() === '') {
+                todasPreenchidas = false;
+                input.style.borderColor = '#ffc107';
+                input.style.background = '#fff3cd';
+            }
+        }
+
+        if (!todasPreenchidas) {
+            alert('⚠️ Responda todas as questões antes de finalizar!');
+            return;
+        }
+
+        for (let [id, input] of Object.entries(respostas)) {
+            const respostaUsuario = normalizarResposta(input.value);
+            const gabaritoItem = gabarito[id];
+            const isCorrect = respostaUsuario === gabaritoItem.resposta;
+
+            if (isCorrect) {
+                acertos++;
+                input.className = 'answer-input correct';
+                feedbackHTML += `<div class="feedback-item correct">✅ Q${id.replace('resp', '')} - ${gabaritoItem.metodo}: Correto!</div>`;
+            } else {
+                input.className = 'answer-input wrong';
+                feedbackHTML += `<div class="feedback-item wrong">❌ Q${id.replace('resp', '')} - ${gabaritoItem.metodo}: Esperado "${gabaritoItem.resposta}", você respondeu "${respostaUsuario}"</div>`;
+            }
+        }
+
+        // Exibir resultado
+        document.getElementById('pontuacao').textContent = `${acertos}/10`;
+        document.getElementById('feedback').innerHTML = feedbackHTML;
+        document.getElementById('resultado').classList.add('show');
+
+        // Scroll para o resultado
+        document.getElementById('resultado').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        // Adicionar mensagem extra
+        if (acertos === 10) {
+            document.getElementById('feedback').innerHTML += `
+                <div class="highlight success" style="margin-top: 15px; text-align: left;">
+                    🎉 <strong>PARABÉNS! Você acertou todas!</strong> Excelente domínio dos métodos de String!
+                </div>
+            `;
+        } else if (acertos >= 7) {
+            document.getElementById('feedback').innerHTML += `
+                <div class="highlight tip" style="margin-top: 15px; text-align: left;">
+                    💪 <strong>Bom trabalho!</strong> Revise apenas os métodos que errou para fixar melhor.
+                </div>
+            `;
+        } else {
+            document.getElementById('feedback').innerHTML += `
+                <div class="highlight warning" style="margin-top: 15px; text-align: left;">
+                    📚 <strong>Que tal revisar os exemplos novamente?</strong> Pratique cada método no NetBeans para fixar!
+                </div>
+            `;
+        }
+    }
+
+    function limparRespostas() {
+        const inputs = document.querySelectorAll('.answer-input');
+        inputs.forEach(input => {
+            input.value = '';
+            input.className = 'answer-input';
+            input.style.borderColor = '';
+            input.style.background = '';
+        });
+        document.getElementById('resultado').classList.remove('show');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function copyCode(btn, elementId) {
+        const codeElement = document.getElementById(elementId);
+        const textToCopy = codeElement.innerText;
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '✅ Copiado!';
+            btn.classList.add('copied');
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.classList.remove('copied');
+            }, 2000);
+        }).catch(() => {
+            btn.innerHTML = '❌ Erro';
+            setTimeout(() => btn.innerHTML = '📋 Copiar', 2000);
+        });
+    }
+</script>
+</body>
+</html>

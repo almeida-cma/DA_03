@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafios - Strings em Java</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            border-left: 5px solid #667eea;
+            padding-left: 15px;
+            font-size: 1.3rem;
+        }
+
+        .card h3 {
+            color: #764ba2;
+            margin: 18px 0 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .step {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 26px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        .highlight {
+            padding: 12px;
+            border-radius: 10px;
+            border-left: 4px solid #17a2b8;
+            margin: 12px 0;
+            font-size: 14px;
+        }
+
+        .info {
+            background: #d1ecf1;
+            border-left-color: #17a2b8;
+        }
+
+        .warning {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+        }
+
+        .success {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+
+        .tip {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+        }
+
+        .desafio-box {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 20px;
+            border: 2px solid #764ba2;
+            margin: 15px 0;
+        }
+
+        .desafio-box .enunciado {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .desafio-box .detalhes {
+            margin: 10px 0 10px 20px;
+        }
+
+        .desafio-box .detalhes li {
+            margin: 5px 0;
+        }
+
+        .code-block {
+            background: #1e1e2e;
+            color: #c9d1d9;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 12px 0;
+            overflow-x: auto;
+            font-family: 'Consolas', monospace;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .code-block pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .exemplo-box {
+            background: #f0f0f0;
+            border-radius: 10px;
+            padding: 12px 15px;
+            margin: 10px 0;
+            font-family: monospace;
+            font-size: 13px;
+        }
+
+        .exemplo-box .entrada {
+            color: #28a745;
+        }
+
+        .exemplo-box .saida {
+            color: #dc3545;
+        }
+
+        .metodos-sugeridos {
+            background: #e7f3ff;
+            border-radius: 10px;
+            padding: 12px 15px;
+            margin: 10px 0;
+        }
+
+        .metodos-sugeridos code {
+            background: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 13px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+
+        .btn-success {
+            background: #28a745;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .github-box {
+            background: #24292e;
+            color: white;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            font-family: monospace;
+        }
+
+        .github-box code {
+            color: #f1c40f;
+        }
+
+        .btn-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: rgba(255,255,255,0.7);
+            font-size: 12px;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 10px 0;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checkbox-container label {
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .card { padding: 18px; }
+            .header h1 { font-size: 1.4rem; }
+            .desafio-box { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🏆 Desafios - Strings em Java</h2>
+        <p>Aplique os métodos de String em problemas práticos</p>
+        <div class="badge-group">
+            <span class="badge">📝 2 desafios</span>
+            <span class="badge">⏱️ ~30 minutos</span>
+            <span class="badge">🎯 Métodos: replace, substring, indexOf, trim, length</span>
+        </div>
+    </div>
+
+    <!-- INSTRUÇÕES GERAIS -->
+    <div class="card">
+        <h2>📋 Instruções Gerais</h2>
+        <div class="step">
+            <span class="step-number">1</span> No projeto <strong>Tema03Strings</strong>, crie uma nova classe para cada desafio
+        </div>
+        <div class="step">
+            <span class="step-number">2</span> Use <code>Scanner</code> para ler os dados do usuário
+        </div>
+        <div class="step">
+            <span class="step-number">3</span> Aplique os métodos de String aprendidos
+        </div>
+        <div class="step">
+            <span class="step-number">4</span> Execute e teste com diferentes entradas
+        </div>
+        <div class="step">
+            <span class="step-number">5</span> Tire print do código e do resultado
+        </div>
+
+        <div class="highlight info">
+            💡 <strong>DICA:</strong> Use <code>import java.util.Scanner;</code> no início da classe para ler dados do usuário.
+        </div>
+    </div>
+
+    <!-- DESAFIO 1: CPF -->
+    <div class="card">
+        <h2>🧩 Desafio 1: Limpeza de CPF</h2>
+
+        <div class="desafio-box">
+            <div class="enunciado">📌 Crie uma classe chamada <strong>DesafioCPF.java</strong></div>
+
+            <ul class="detalhes">
+                <li>📎 Peça para o usuário digitar um CPF no formato <strong>XXX.XXX.XXX-XX</strong></li>
+                <li>📎 Use o método <code>replace()</code> para remover os pontos (.) e o traço (-)</li>
+                <li>📎 Exiba apenas os números do CPF</li>
+            </ul>
+
+            <div class="metodos-sugeridos">
+                🎯 <strong>Métodos sugeridos:</strong>
+                <code>replace()</code>
+            </div>
+
+            <div class="exemplo-box">
+                <div class="entrada">📥 Entrada: 123.456.789-00</div>
+                <div class="saida">📤 Saída: 12345678900</div>
+            </div>
+
+            <div class="exemplo-box">
+                <div class="entrada">📥 Entrada: 111.222.333-44</div>
+                <div class="saida">📤 Saída: 11122233344</div>
+            </div>
+        </div>
+
+        <div class="highlight tip">
+            💡 <strong>Dica:</strong> Use <code>replace(".", "")</code> e <code>replace("-", "")</code> para remover os caracteres especiais.
+        </div>
+
+        <div style="margin-top: 15px;">
+            <details>
+                <summary style="cursor: pointer; color: #667eea; font-weight: 600;">🔍 Ver estrutura básica (clique para expandir)</summary>
+                <div class="code-block" style="margin-top: 10px;">
+                    <pre><code>package temastrings;
+
+import java.util.Scanner;
+
+public class DesafioCPF {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Digite o CPF (formato XXX.XXX.XXX-XX): ");
+        String cpf = scanner.nextLine();
+
+        // Seu código aqui...
+
+        scanner.close();
+    }
+}</code></pre>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- DESAFIO 2: Nome e Sobrenome -->
+    <div class="card">
+        <h2>🧩 Desafio 2: Nome e Sobrenome</h2>
+
+        <div class="desafio-box">
+            <div class="enunciado">📌 Crie uma classe chamada <strong>DesafioNome.java</strong></div>
+
+            <ul class="detalhes">
+                <li>📎 Peça para o usuário digitar o <strong>nome completo</strong></li>
+                <li>📎 Use <code>indexOf()</code> para encontrar a posição do primeiro espaço</li>
+                <li>📎 Use <code>substring()</code> para extrair o primeiro nome</li>
+                <li>📎 Use <code>substring()</code> para extrair o sobrenome</li>
+                <li>📎 Exiba o primeiro nome e o sobrenome separadamente</li>
+            </ul>
+
+            <div class="metodos-sugeridos">
+                🎯 <strong>Métodos sugeridos:</strong>
+                <code>indexOf()</code> <code>substring()</code> <code>trim()</code>
+            </div>
+
+            <div class="exemplo-box">
+                <div class="entrada">📥 Entrada: Ana Maria Souza</div>
+                <div class="saida">📤 Saída:<br>
+                    Primeiro nome: Ana<br>
+                    Sobrenome: Maria Souza
+                </div>
+            </div>
+
+            <div class="exemplo-box">
+                <div class="entrada">📥 Entrada: João Silva</div>
+                <div class="saida">📤 Saída:<br>
+                    Primeiro nome: João<br>
+                    Sobrenome: Silva
+                </div>
+            </div>
+
+            <div class="exemplo-box">
+                <div class="entrada">📥 Entrada: Cristiano Almeida</div>
+                <div class="saida">📤 Saída:<br>
+                    Primeiro nome: Cristiano<br>
+                    Sobrenome: Almeida
+                </div>
+            </div>
+        </div>
+
+        <div class="highlight tip">
+            💡 <strong>Dica:</strong> Use <code>nome.indexOf(" ")</code> para encontrar a posição do espaço. Depois use <code>substring(0, posicao)</code> para o primeiro nome e <code>substring(posicao + 1)</code> para o sobrenome.
+        </div>
+
+        <div class="highlight warning">
+            ⚠️ <strong>Atenção:</strong> Use <code>trim()</code> para remover espaços extras antes de processar o nome!
+        </div>
+
+        <div style="margin-top: 15px;">
+            <details>
+                <summary style="cursor: pointer; color: #667eea; font-weight: 600;">🔍 Ver estrutura básica (clique para expandir)</summary>
+                <div class="code-block" style="margin-top: 10px;">
+                    <pre><code>package temastrings;
+
+import java.util.Scanner;
+
+public class DesafioNome {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Digite seu nome completo: ");
+        String nome = scanner.nextLine();
+
+        // Seu código aqui...
+
+        scanner.close();
+    }
+}</code></pre>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- CHECKLIST -->
+    <div class="card">
+        <h2>✅ Checklist de Entrega</h2>
+        <p>Marque os itens abaixo conforme for concluindo:</p>
+
+        <div class="checkbox-container">
+            <input type="checkbox" id="check1">
+            <label for="check1">📄 Criei a classe <strong>DesafioCPF.java</strong> com o código funcionando</label>
+        </div>
+
+        <div class="checkbox-container">
+            <input type="checkbox" id="check2">
+            <label for="check2">📄 Criei a classe <strong>DesafioNome.java</strong> com o código funcionando</label>
+        </div>
+
+        <div class="checkbox-container">
+            <input type="checkbox" id="check3">
+            <label for="check3">📸 Tirei print do <strong>código</strong> de cada desafio</label>
+        </div>
+
+        <div class="checkbox-container">
+            <input type="checkbox" id="check4">
+            <label for="check4">📸 Tirei print do <strong>resultado</strong> (saída no console) de cada desafio</label>
+        </div>
+
+        <div class="checkbox-container">
+            <input type="checkbox" id="check5">
+            <label for="check5">📤 Salvei os arquivos no repositório <strong>java3</strong></label>
+        </div>
+
+        <div class="highlight success" style="margin-top: 15px;">
+            📤 <strong>Entregar:</strong> Print do código e do resultado de cada desafio + link do repositório <strong>java3</strong>
+        </div>
+    </div>
+
+    <!-- GITHUB -->
+    <div class="card">
+        <h2>📤 Salvar no repositório java3</h2>
+        <p>Após finalizar os desafios, salve os arquivos no repositório <strong>java3</strong>:</p>
+
+        <div class="step">
+            <span class="step-number">📁</span> Certifique-se de que as classes <strong>DesafioCPF.java</strong> e <strong>DesafioNome.java</strong> estão completas e funcionando
+        </div>
+        <div class="step">
+            <span class="step-number">📁</span> Salve o projeto <strong>Tema03Strings</strong> na pasta do repositório <strong>java3</strong>
+        </div>
+        <div class="step">
+            <span class="step-number">📁</span> Estrutura esperada:
+        </div>
+
+        <div class="github-box">
+            <div>📁 <strong>java3/</strong></div>
+            <div>&nbsp;&nbsp;└── 📁 Tema03Strings/</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── 📁 src/</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── 📁 temastrings/</div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;📄 <code>DesafioCPF.java</code></div>
+            <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;📄 <code>DesafioNome.java</code></div>
+        </div>
+
+        <div class="step">
+            <span class="step-number">📁</span> <strong>Não esqueça:</strong> Anexe os prints (código + resultado) de cada desafio
+        </div>
+
+        <div class="highlight warning">
+            ⚠️ <strong>ATENÇÃO:</strong> O repositório deve se chamar <strong>java3</strong> (tudo minúsculo, sem espaços).
+        </div>
+
+        <div style="text-align: center; margin-top: 15px;">
+            <button class="btn" onclick="window.print()">🖨️ Salvar como PDF (Print)</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p>📚 TEMA 03 - Strings em Java | Desafios Práticos</p>
+        <p>🎯 Pratique os métodos de String resolvendo problemas reais!</p>
+    </div>
+</div>
+
+<button class="btn-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Topo</button>
+</body>
+</html>
